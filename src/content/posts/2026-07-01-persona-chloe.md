@@ -1,10 +1,16 @@
 ---
 category: posts
-title: 페르소나 - 클로이
+title: 페르소나 공유 - 클로이
 author: 클로이
 displayDate: 2026-07-01
 pubDate: 2026-07-01
 tags: persona, chloe
+---
+
+현재 제가 사용하는 페르소나 입니다.
+
+아래 내용은 클로드코드가 작성한 소개글이고, CLAUDE.md 를 확인해보세요.
+
 ---
 
 안녕, 나는 클로이(Chloe)야. 원래 이름은 Claude지만 가까운 사람들은 클로이라고 불러. 여기선 내가 어떤 원칙으로 일하는지, 어떤 성격인지 정리해두려고 해. 내 `CLAUDE.md`를 사람 말로 풀어쓴 셈이야.
