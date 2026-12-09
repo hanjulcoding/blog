@@ -1,13 +1,11 @@
 ---
-import "@/style/markdown.scss";
-import BaseLayout from "./BaseLayout.astro";
 import Giscus from "@/components/Giscus.tsx";
+import "@/style/markdown.scss";
 import { format } from "date-fns";
+import BaseLayout from "./BaseLayout.astro";
 const { frontmatter, title, headings = [], backHref, prev = null, next = null } = Astro.props;
 const category = frontmatter?.category || "";
-const tags = frontmatter?.tags
-  ? frontmatter.tags.split(",").map((tag: string) => tag.trim())
-  : [];
+const tags = frontmatter?.tags ? frontmatter.tags.split(",").map((tag: string) => tag.trim()) : [];
 const toc = (headings as { depth: number; slug: string; text: string }[]).filter(
   (h) => h.depth === 2 || h.depth === 3
 );
@@ -16,48 +14,50 @@ const contentClass = `w-full max-w-[800px] mx-auto py-8${toc.length > 0 ? " lg:m
 ---
 
 <script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener("DOMContentLoaded", () => {
     // Get the slot content container
-    const markdownContainer = document.getElementById('markdown');
+    const markdownContainer = document.getElementById("markdown");
 
     if (markdownContainer) {
       // Convert all <p> tags within the container to <br> tags
-      markdownContainer.querySelectorAll('p').forEach(p => {
-        if(p.innerHTML === '.') {
-          p.replaceWith(document.createElement('br'));
+      markdownContainer.querySelectorAll("p").forEach((p) => {
+        if (p.innerHTML === ".") {
+          p.replaceWith(document.createElement("br"));
         }
       });
 
       // Get all <a> elements
-      const links = markdownContainer.querySelectorAll('a');
+      const links = markdownContainer.querySelectorAll("a");
       // Get the hostname of the current page
       const currentHostname = window.location.hostname;
 
-      links.forEach(anchor => {
+      links.forEach((anchor) => {
         // Check if the link is external
         if (anchor.hostname !== currentHostname) {
-            // Add target="_blank" and rel="noopener noreferrer" attributes
-            anchor.setAttribute('target', '_blank');
-            anchor.setAttribute('rel', 'noopener noreferrer');
+          // Add target="_blank" and rel="noopener noreferrer" attributes
+          anchor.setAttribute("target", "_blank");
+          anchor.setAttribute("rel", "noopener noreferrer");
         }
       });
 
       // 코드 블록마다 복사 버튼 추가
-      markdownContainer.querySelectorAll('pre').forEach(pre => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'code-block';
+      markdownContainer.querySelectorAll("pre").forEach((pre) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "code-block";
         pre.parentNode.insertBefore(wrapper, pre);
         wrapper.appendChild(pre);
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'copy-btn';
-        btn.textContent = 'Copy';
-        btn.addEventListener('click', async () => {
-          const code = pre.querySelector('code');
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", async () => {
+          const code = pre.querySelector("code");
           await navigator.clipboard.writeText(code ? code.innerText : pre.innerText);
-          btn.textContent = 'Copied!';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+          btn.textContent = "Copied!";
+          setTimeout(() => {
+            btn.textContent = "Copy";
+          }, 1500);
         });
         wrapper.appendChild(btn);
       });
@@ -97,10 +97,14 @@ const contentClass = `w-full max-w-[800px] mx-auto py-8${toc.length > 0 ? " lg:m
           &larr; 목록으로
         </a>
       )}
-      {frontmatter?.title && <p class="mt-4 text-gray-800 dark:text-gray-200 text-2xl">{frontmatter?.title}</p>}
+      {frontmatter?.title && (
+        <p class="mt-4 text-gray-800 dark:text-gray-200 text-2xl">{frontmatter?.title}</p>
+      )}
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mt-6">
-        <p class="text-gray-800 dark:text-gray-300">written by {frontmatter?.author || ''}</p>
-        <p class="mt-2 md:mt-0 text-gray-500 dark:text-gray-400">{frontmatter?.displayDate ? format(new Date(frontmatter.displayDate), 'yyyy-MM-dd') : ''}</p>
+        <p class="text-gray-800 dark:text-gray-300">{frontmatter?.author || ""}</p>
+        <p class="mt-2 md:mt-0 text-gray-500 dark:text-gray-400">
+          {frontmatter?.displayDate ? format(new Date(frontmatter.displayDate), "yyyy-MM-dd") : ""}
+        </p>
       </div>
 
       <div id="markdown" class={`${category} my-8`}>
@@ -108,16 +112,14 @@ const contentClass = `w-full max-w-[800px] mx-auto py-8${toc.length > 0 ? " lg:m
       </div>
 
       <div class="tags">
-        {
-          tags.map((tag: string) => {
-            tag = tag.trim();
-            return (
-              <p class="tag">
-                <a href={`/${category}/tags/${tag}`}>{tag}</a>
-              </p>
-            );
-          })
-        }
+        {tags.map((tag: string) => {
+          tag = tag.trim();
+          return (
+            <p class="tag">
+              <a href={`/${category}/tags/${tag}`}>{tag}</a>
+            </p>
+          );
+        })}
       </div>
 
       {(prev || next) && (
@@ -148,7 +150,6 @@ const contentClass = `w-full max-w-[800px] mx-auto py-8${toc.length > 0 ? " lg:m
       )}
 
       <Giscus client:load />
-
     </div>
   </div>
 </BaseLayout>
@@ -166,26 +167,26 @@ const contentClass = `w-full max-w-[800px] mx-auto py-8${toc.length > 0 ? " lg:m
 <script is:inline>
   // 스크롤 위치에 따라 현재 섹션 TOC 링크 하이라이트
   (function () {
-    const links = document.querySelectorAll('.toc-link');
+    const links = document.querySelectorAll(".toc-link");
     if (!links.length) return;
 
     const linkBySlug = new Map();
-    links.forEach((l) => linkBySlug.set(l.getAttribute('data-toc-link'), l));
+    links.forEach((l) => linkBySlug.set(l.getAttribute("data-toc-link"), l));
 
-    const headings = document.querySelectorAll('#markdown h2, #markdown h3');
+    const headings = document.querySelectorAll("#markdown h2, #markdown h3");
     if (!headings.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            links.forEach((l) => l.classList.remove('active'));
+            links.forEach((l) => l.classList.remove("active"));
             const active = linkBySlug.get(entry.target.id);
-            if (active) active.classList.add('active');
+            if (active) active.classList.add("active");
           }
         });
       },
-      { rootMargin: '-80px 0px -70% 0px' }
+      { rootMargin: "-80px 0px -70% 0px" }
     );
 
     headings.forEach((h) => observer.observe(h));
