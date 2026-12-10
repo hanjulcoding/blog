@@ -169,7 +169,7 @@ const RoulettePage: React.FC = () => {
       lastTimeRef.current = time;
 
       if (stoppingRef.current) {
-        if (Date.now() - stoppingRef.current > 15000) {
+        if (Date.now() - stoppingRef.current > 5000) {
           velocityRef.current = 0;
           stoppingRef.current = null;
         }
@@ -177,7 +177,7 @@ const RoulettePage: React.FC = () => {
 
       if (dampingRef.current > 0) {
         velocityRef.current -=
-          Math.max(20, Math.min(velocityRef.current * 0.5, dampingRef.current)) *
+          dampingRef.current *
           (deltaTime / 1000);
       }
 
@@ -226,7 +226,8 @@ const RoulettePage: React.FC = () => {
       if (isStopping) return;
       // Stop
       stoppingRef.current = Date.now();
-      dampingRef.current = 360 * (0.5 + 0.1 * Math.random());
+      // 등감속: 3.5~4.5초 안에 정지
+      dampingRef.current = velocityRef.current / (3.5 + Math.random());
       setIsStopping(true);
     } else {
       // Start
