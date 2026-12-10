@@ -1,0 +1,19 @@
+---
+import "@/style/page.scss";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Roulette from "@/components/tools/Roulette.tsx";
+---
+
+<BaseLayout title="한줄코딩 - 룰렛" bare>
+  <a
+    href="/tools"
+    class="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-[rgb(var(--foreground))] transition-colors"
+  >
+    &larr; 목록으로
+  </a>
+  <h1 class="mt-4 mb-2 text-2xl font-bold md:text-3xl">룰렛</h1>
+  <p class="mb-6 text-gray-500 dark:text-gray-400">
+    항목을 추가하고 가중치를 설정한 뒤, 룰렛을 돌려 당첨자를 뽑아보세요. 가중치가 클수록 칸이 넓어져 당첨 확률도 올라가요.
+  </p>
+  <Roulette client:load />
+</BaseLayout>
