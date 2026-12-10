@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 
 export async function GET(context) {
   const collections = await Promise.all(
-    ["posts", "update"].map(async (name) =>
+    ["posts"].map(async (name) =>
       (await getCollection(name)).map((post) => ({
         title: post.data.title,
         pubDate: post.data.pubDate,

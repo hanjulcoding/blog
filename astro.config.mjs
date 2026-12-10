@@ -6,6 +6,11 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://blog.hanjulcoding.com",
+  // 예전 /update 링크 유지
+  redirects: {
+    "/update": "/posts",
+    "/update/[...slug]": "/posts/[...slug]",
+  },
   integrations: [
     react(),
     mdx(),

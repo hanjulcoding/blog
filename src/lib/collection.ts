@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 import { pubDateSort } from "./utils";
 
-export type CollectionName = "posts" | "update";
+export type CollectionName = "posts";
 
 // 컬렉션 글을 url/frontmatter 형태로 매핑 후 최신순 정렬
 export async function loadPosts(collection: CollectionName) {
